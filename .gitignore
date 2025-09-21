@@ -1,0 +1,15 @@
+# Entorno virtual
+venv310/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+*.tmp
+
+# Sistema
+.DS_Store
+Thumbs.db
