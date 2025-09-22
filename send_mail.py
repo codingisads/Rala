@@ -6,7 +6,7 @@ port = 465  # SSL
 # crea una conexión segura
 context = ssl.create_default_context()
 
-def send_subject_email(remitente: str, contraseña: str, destinatario: str, subject: str):
+def send_subject_email(remitente: str, password: str, destinatario: str, subject: str):
     try:
         msg = MIMEText('', 'plain', 'utf-8') #dejamos el body vacío en esta ocasión
         msg['Subject'] = subject
@@ -14,7 +14,7 @@ def send_subject_email(remitente: str, contraseña: str, destinatario: str, subj
         msg['To'] = destinatario
 
         with smtplib.SMTP_SSL('smtp.gmail.com', port, context= context) as server:
-            server.login(remitente, contraseña)        
+            server.login(remitente, password)        
             server.sendmail(remitente, destinatario, msg.as_string())
             
         print(f"Correo enviado a: {destinatario}, revisa tu bandeja de entrada.")

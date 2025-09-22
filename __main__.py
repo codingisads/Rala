@@ -7,12 +7,12 @@ dotenv.load_dotenv()
 
 URL = os.getenv("URL")
 REMITENTE = os.getenv("GMAIL_USER")
-CONTRASEÑA = os.getenv("GMAIL_PASS")
+PASSWORD = os.getenv("GMAIL_PASS")
 DESTINATARIO = os.getenv("GMAIL_DEST")
 
 JSON_FIELD = 'title'
 
-if __name__ == "__main__":
+def main() -> int:
     # obtener json
     data = get_json(URL)
     
@@ -26,4 +26,7 @@ if __name__ == "__main__":
         exit(1)
     
     # enviar el email
-    send_subject_email(REMITENTE, CONTRASEÑA, DESTINATARIO, title)
+    send_subject_email(REMITENTE, PASSWORD, DESTINATARIO, title)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
